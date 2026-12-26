@@ -6,6 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["Progetti"]
+annotation PBI_QueryOrder = ["Progetti"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table Progetti
+
+ref cultureInfo it-IT
+

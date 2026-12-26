@@ -1,0 +1,305 @@
+cultureInfo it-IT
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "progetti.cliente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Cliente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cliente": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.numero_progetti": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Numero Progetti"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Numero Progetti": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.budget_totale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Budget Totale"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget Totale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.costo_totale": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Costo Totale"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Costo Totale": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.budget_residuo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Budget Residuo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Budget Residuo": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.nomeprogetto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "NomeProgetto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nome Progetto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.stato": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Stato"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stato": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.idprogetto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "IDProgetto"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "IDProgetto": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.projectmanager": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "ProjectManager"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Project Manager": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.datafineprevista": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "DataFinePrevista"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Data Fine Prevista": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.avanzamento_medio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Avanzamento Medio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Avanzamento Medio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.progetti_per_80": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Progetti per 80%"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Progetti per 80%": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.quota_cumulata": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Quota cumulata"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quota cumulata": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "progetti.soglia_80": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Progetti",
+			          "ConceptualProperty": "Soglia 80%"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Soglia 80%": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

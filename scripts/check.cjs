@@ -8,16 +8,17 @@ const D=R+'/definition'
 json(D+'/report.json')
 json(D+'/version.json')
 const pages=json(D+'/pages/pages.json')
-assert.deepEqual(pages.pageOrder,[pages.activePageName])
-const P=D+'/pages/'+pages.activePageName,page=json(P+'/page.json')
-assert.deepEqual([page.name,page.displayName,page.width,page.height],[pages.activePageName,'Executive Overview',1280,720])
+assert.equal(pages.pageOrder.length,2)
+assert(pages.pageOrder.includes(pages.activePageName))
+const P=D+'/pages/'+pages.pageOrder[0],page=json(P+'/page.json')
+assert.deepEqual([page.name,page.displayName,page.width,page.height],[pages.pageOrder[0],'Executive Overview',1280,720])
 assert(read(S+'/definition/model.tmdl').includes('ref table Progetti'))
 const t=read(S+'/definition/tables/Progetti.tmdl')
-const measures=[...t.matchAll(/measure '([^']+)' = /g)].map(m=>m[1])
+const measures=[...t.matchAll(/measure '([^']+)' =/g)].map(m=>m[1])
 const [header,...csv]=read('data/Progetti.csv').split(/\r?\n/)
 const fields=header.split(',')
 assert.deepEqual([...t.matchAll(/column (\w+)/g)].map(m=>m[1]),fields)
-assert.equal(measures.length,5)
+assert.equal(measures.length,8)
 assert.equal(csv.length,30)
 const rows=csv.map(r=>r.split(','))
 assert.equal(new Set(rows.map(r=>r[0])).size,30)
@@ -27,6 +28,7 @@ for(const r of rows)assert(r.length===10&&r[4]<r[5]&&+r[8]>=0&&+r[8]<=1)
 const sum=i=>rows.reduce((a,r)=>a+Number(r[i]),0)
 const kpi=[rows.length,sum(6),sum(7),sum(6)-sum(7),+(sum(8)/rows.length).toFixed(6)]
 assert.deepEqual(kpi,[30,5200000,3181991,2018009,0.579])
+function verify(P,count,expectedCards,expectedMeasures){
 const seen=new Set(),boxes=[],cards=[]
 for(const id of fs.readdirSync(P+'/visuals')){
  const {name,position:b,visual:v}=json(P+'/visuals/'+id+'/visual.json')
@@ -43,7 +45,17 @@ for(const id of fs.readdirSync(P+'/visuals')){
   if(v.visualType==='card')cards.push(f.Property)
  }
 }
-assert.deepEqual(cards,measures.slice(0,4))
-assert.equal(seen.size,5)
-assert.equal(boxes.length,9)
-console.log('OK: PBIP, PBIR, CSV/M, 9 visual, 5 misure. KPI',kpi)
+assert.deepEqual(cards,expectedCards)
+assert.deepEqual(seen,new Set(expectedMeasures))
+assert.equal(boxes.length,count)
+}
+verify(P,9,measures.slice(0,4),measures.slice(0,5))
+const Q=D+'/pages/'+pages.pageOrder[1]
+assert.equal(json(Q+'/page.json').displayName,'Pareto costi')
+verify(Q,6,[measures[2],measures[0],measures[7]],[measures[0],measures[2],...measures.slice(5)])
+const sorted=rows.map(r=>+r[7]).sort((a,b)=>b-a)
+let total=0
+const cumulative=sorted.map(v=>(total+=v)/sum(7))
+const n=cumulative.findIndex(v=>v>=0.8)+1
+assert.equal(cumulative.at(-1),1)
+console.log('OK: 2 pagine, 15 visual, 8 misure',kpi,n,cumulative[n-2],cumulative[n-1])

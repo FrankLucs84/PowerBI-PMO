@@ -62,7 +62,8 @@ json(D+'/version.json','versionMetadata/1.0.0',{version:'2.0.0'})
 json(D+'/report.json','report/3.0.0',{themeCollection:{baseTheme:{name:'CY24SU10',reportVersionAtImport:{visual:'2.5.0',page:'2.0.0',report:'3.0.0'},type:'SharedResources'}},resourcePackages:[{name:'SharedResources',type:'SharedResources',items:[{name:'CY24SU10',path:'BaseThemes/CY24SU10.json',type:'BaseTheme'}]}]})
 const page='a2010000000000000001',pareto='a2010000000000000002'
 let P=D+'/pages/'+page
-json(D+'/pages/pages.json','pagesMetadata/1.0.0',{pageOrder:[page,pareto],activePageName:pareto})
+const progress='a2010000000000000003'
+json(D+'/pages/pages.json','pagesMetadata/1.0.0',{pageOrder:[page,pareto,progress],activePageName:page})
 const navy='#102C49',teal='#00796F',white='#FFFFFF'
 const lit=Value=>({expr:{Literal:{Value}}}),str=s=>lit("'"+s+"'"),color=s=>({solid:{color:str(s)}}),obj=properties=>[{properties}]
 json(P+'/page.json','page/2.0.0',{name:page,displayName:'Executive Overview',displayOption:'FitToPage',width:1280,height:720,objects:{background:obj({color:color('#EDF3F7'),transparency:lit('0D')})}})
@@ -96,3 +97,20 @@ visual('lineClusteredColumnComboChart',[20,196,1240,508],'Costo effettivo e quot
  legend:obj({show:lit('true'),position:str('Top')}),
  dataPoint:[{properties:{defaultColor:color(teal)}},...['#00796F','#102C49','#D97706'].map((c,i)=>({selector:{metadata:'Progetti.'+measures[[2,5,6][i]]},properties:{fill:color(c)}}))]
 })
+P=D+'/pages/'+progress
+json(P+'/page.json','page/2.0.0',{name:progress,displayName:'Avanzamento progetti',displayOption:'FitToPage',width:1280,height:720,objects:{background:obj({color:color('#EDF3F7'),transparency:lit('0D')})}})
+visual('textbox',[20,14,910,64],null,{}, {general:obj({paragraphs:[{textRuns:[{value:'Avanzamento progetti',textStyle:{fontFamily:'Segoe UI Semibold',fontSize:'25pt',color:white}}]}]})},navy)
+visual('slicer',[942,14,318,64],null,{Values:['Cliente']},{data:obj({mode:str('Dropdown')})})
+const statusColors={'Completato':teal,'In corso':'#30659A','A rischio':'#BC492F','Pianificato':'#627387'}
+visual('treemap',[20,90,835,614],'Area proporzionale alla percentuale completata · Colore per stato',{
+ Group:['Stato'],Details:['NomeProgetto'],Values:['Avanzamento Medio']
+},{
+ legend:obj({show:lit('true'),position:str('Top')}),
+ labels:obj({show:lit('true'),labelDisplayUnits:lit('1D')}),
+ categoryLabels:obj({show:lit('true')}),
+ dataPoint:Object.entries(statusColors).map(([state,c])=>({
+  selector:{data:[{scopeId:{Comparison:{ComparisonKind:0,Left:{Column:{Expression:{SourceRef:{Entity:'Progetti'}},Property:'Stato'}},Right:{Literal:{Value:"'"+state+"'"}}}}}]},
+  properties:{fill:color(c)}
+ }))
+})
+visual('tableEx',[867,90,393,614],'Dettaglio inclusi i progetti allo 0%',{Values:['NomeProgetto','Stato','Avanzamento Medio']},{columnHeaders:obj({fontColor:color(white),backColor:color(teal)})})

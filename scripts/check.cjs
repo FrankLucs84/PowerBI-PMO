@@ -8,7 +8,7 @@ const D=R+'/definition'
 json(D+'/report.json')
 json(D+'/version.json')
 const pages=json(D+'/pages/pages.json')
-assert.equal(pages.pageOrder.length,2)
+assert.equal(pages.pageOrder.length,3)
 assert(pages.pageOrder.includes(pages.activePageName))
 const P=D+'/pages/'+pages.pageOrder[0],page=json(P+'/page.json')
 assert.deepEqual([page.name,page.displayName,page.width,page.height],[pages.pageOrder[0],'Executive Overview',1280,720])
@@ -58,4 +58,10 @@ let total=0
 const cumulative=sorted.map(v=>(total+=v)/sum(7))
 const n=cumulative.findIndex(v=>v>=0.8)+1
 assert.equal(cumulative.at(-1),1)
-console.log('OK: 2 pagine, 15 visual, 8 misure',kpi,n,cumulative[n-2],cumulative[n-1])
+const progress=D+'/pages/'+pages.pageOrder[2]
+assert.equal(json(progress+'/page.json').displayName,'Avanzamento progetti')
+verify(progress,4,[],['Avanzamento Medio'])
+const map=fs.readdirSync(progress+'/visuals').map(id=>json(progress+'/visuals/'+id+'/visual.json').visual).find(v=>v.visualType==='treemap')
+for(const [role,field] of Object.entries({Group:'Stato',Details:'NomeProgetto',Values:'Avanzamento Medio'}))
+ assert.equal(map.query.queryState[role].projections[0].queryRef,'Progetti.'+field)
+console.log('OK: 3 pagine, 19 visual, 8 misure',kpi,n,cumulative[n-2],cumulative[n-1])

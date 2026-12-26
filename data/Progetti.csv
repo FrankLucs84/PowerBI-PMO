@@ -1,0 +1,31 @@
+IDProgetto,NomeProgetto,Cliente,ProjectManager,DataInizio,DataFinePrevista,Budget,CostoEffettivo,Avanzamento,Stato
+IT-101,Cloud Aurora,Asteria Lab,Ada Verri,2026-01-01,2026-05-29,85000,72250,1,Completato
+IT-102,Portale Vela,Bluvio,Leo Fanti,2026-04-14,2027-03-06,177500,110760,0.65,In corso
+IT-103,ERP Atlante,Corticea,Mia Rosi,2026-06-12,2027-05-05,270000,242676,0.84,In corso
+IT-104,Rete Orione,Dorsalia,Ivan Neri,2026-08-10,2027-07-04,120000,66552,0.47,A rischio
+IT-105,App Sirio,Elitra Nord,Eva Sala,2027-01-04,2027-11-29,212500,0,0,Pianificato
+IT-106,CRM Prisma,Felcora,Ada Verri,2026-05-10,2027-04-05,62500,20400,0.32,In corso
+IT-107,Backup Faro,Asteria Lab,Leo Fanti,2026-01-07,2026-06-10,155000,175150,1,Completato
+IT-108,Dati Eclisse,Bluvio,Mia Rosi,2026-09-05,2027-08-03,247500,153252,0.72,A rischio
+IT-109,API Nadir,Corticea,Ivan Neri,2026-04-07,2027-03-06,97500,52962,0.56,In corso
+IT-110,Intranet Iris,Dorsalia,Eva Sala,2026-06-05,2027-05-05,190000,47196,0.23,In corso
+IT-111,Analytics Alba,Elitra Nord,Ada Verri,2026-01-11,2026-06-18,282500,336175,1,Completato
+IT-112,Identità Vega,Felcora,Leo Fanti,2026-03-05,2027-02-04,132500,79235,0.65,A rischio
+IT-113,Migrazione Loto,Asteria Lab,Mia Rosi,2026-05-03,2027-04-05,225000,194670,0.84,In corso
+IT-114,IoT Quarzo,Bluvio,Ivan Neri,2026-07-01,2027-06-04,75000,40185,0.47,In corso
+IT-115,Pagamenti Onde,Corticea,Eva Sala,2027-01-14,2027-12-19,167500,0,0,Pianificato
+IT-116,Archivio Luna,Dorsalia,Ada Verri,2026-03-31,2027-03-06,260000,81536,0.32,A rischio
+IT-117,Help desk Arco,Elitra Nord,Leo Fanti,2026-01-17,2026-06-30,110000,119900,1,Completato
+IT-118,DevOps Delta,Felcora,Mia Rosi,2026-07-27,2027-07-04,202500,174960,0.72,In corso
+IT-119,Logistica Marea,Asteria Lab,Ivan Neri,2026-02-26,2027-02-04,295000,153636,0.56,In corso
+IT-120,Mobile Cobalto,Bluvio,Eva Sala,2026-04-26,2027-04-05,145000,34684,0.23,A rischio
+IT-121,Accessi Opale,Corticea,Ada Verri,2026-01-21,2026-07-08,237500,273125,1,Completato
+IT-122,Catalogo Riva,Dorsalia,Leo Fanti,2026-08-22,2027-08-03,87500,50050,0.65,In corso
+IT-123,Ordini Cometa,Elitra Nord,Mia Rosi,2026-03-24,2027-03-06,180000,149688,0.84,In corso
+IT-124,Privacy Giada,Felcora,Ivan Neri,2026-05-22,2027-05-05,272500,140883,0.47,A rischio
+IT-125,B2B Corallo,Asteria Lab,Eva Sala,2027-01-24,2028-01-08,122500,0,0,Pianificato
+IT-126,Automazione Aria,Bluvio,Ada Verri,2026-02-19,2027-02-04,215000,64672,0.32,In corso
+IT-127,Inventario Zaffiro,Corticea,Leo Fanti,2026-01-27,2026-07-20,65000,68250,1,Completato
+IT-128,Monitoraggio Eco,Dorsalia,Mia Rosi,2026-06-17,2027-06-04,157500,131544,0.72,A rischio
+IT-129,Data lake Sole,Elitra Nord,Ivan Neri,2026-08-15,2027-08-03,250000,124600,0.56,In corso
+IT-130,Collaudo Nebula,Felcora,Eva Sala,2026-03-17,2027-03-06,100000,23000,0.23,In corso

@@ -1,0 +1,110 @@
+table Progetti
+
+	measure 'Numero Progetti' = COUNTROWS(Progetti)
+		formatString: #,0
+
+	measure 'Budget Totale' = SUM(Progetti[Budget])
+		formatString: "€" #,0;-"€" #,0;"€" 0
+
+	measure 'Costo Totale' = SUM(Progetti[CostoEffettivo])
+		formatString: "€" #,0;-"€" #,0;"€" 0
+
+	measure 'Budget Residuo' = [Budget Totale] - [Costo Totale]
+		formatString: "€" #,0;-"€" #,0;"€" 0
+
+	measure 'Avanzamento Medio' = AVERAGE(Progetti[Avanzamento])
+		formatString: 0.0%
+
+	column IDProgetto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: IDProgetto
+
+	column NomeProgetto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: NomeProgetto
+
+	column Cliente
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column ProjectManager
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProjectManager
+
+	column DataInizio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: DataInizio
+
+	column DataFinePrevista
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: DataFinePrevista
+
+	column Budget
+		dataType: int64
+		formatString: "€" #,0;-"€" #,0;"€" 0
+		summarizeBy: none
+		sourceColumn: Budget
+
+	column CostoEffettivo
+		dataType: int64
+		formatString: "€" #,0;-"€" #,0;"€" 0
+		summarizeBy: none
+		sourceColumn: CostoEffettivo
+
+	column Avanzamento
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: Avanzamento
+
+	column Stato
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stato
+
+	partition Progetti = m
+		mode: import
+		source =
+			#table(
+				type table [IDProgetto = text, NomeProgetto = text, Cliente = text, ProjectManager = text, DataInizio = date, DataFinePrevista = date, Budget = Int64.Type, CostoEffettivo = Int64.Type, Avanzamento = number, Stato = text],
+				{
+					{"IT-101", "Cloud Aurora", "Asteria Lab", "Ada Verri", #date(2026, 1, 1), #date(2026, 5, 29), 85000, 72250, 1, "Completato"},
+					{"IT-102", "Portale Vela", "Bluvio", "Leo Fanti", #date(2026, 4, 14), #date(2027, 3, 6), 177500, 110760, 0.65, "In corso"},
+					{"IT-103", "ERP Atlante", "Corticea", "Mia Rosi", #date(2026, 6, 12), #date(2027, 5, 5), 270000, 242676, 0.84, "In corso"},
+					{"IT-104", "Rete Orione", "Dorsalia", "Ivan Neri", #date(2026, 8, 10), #date(2027, 7, 4), 120000, 66552, 0.47, "A rischio"},
+					{"IT-105", "App Sirio", "Elitra Nord", "Eva Sala", #date(2027, 1, 4), #date(2027, 11, 29), 212500, 0, 0, "Pianificato"},
+					{"IT-106", "CRM Prisma", "Felcora", "Ada Verri", #date(2026, 5, 10), #date(2027, 4, 5), 62500, 20400, 0.32, "In corso"},
+					{"IT-107", "Backup Faro", "Asteria Lab", "Leo Fanti", #date(2026, 1, 7), #date(2026, 6, 10), 155000, 175150, 1, "Completato"},
+					{"IT-108", "Dati Eclisse", "Bluvio", "Mia Rosi", #date(2026, 9, 5), #date(2027, 8, 3), 247500, 153252, 0.72, "A rischio"},
+					{"IT-109", "API Nadir", "Corticea", "Ivan Neri", #date(2026, 4, 7), #date(2027, 3, 6), 97500, 52962, 0.56, "In corso"},
+					{"IT-110", "Intranet Iris", "Dorsalia", "Eva Sala", #date(2026, 6, 5), #date(2027, 5, 5), 190000, 47196, 0.23, "In corso"},
+					{"IT-111", "Analytics Alba", "Elitra Nord", "Ada Verri", #date(2026, 1, 11), #date(2026, 6, 18), 282500, 336175, 1, "Completato"},
+					{"IT-112", "Identità Vega", "Felcora", "Leo Fanti", #date(2026, 3, 5), #date(2027, 2, 4), 132500, 79235, 0.65, "A rischio"},
+					{"IT-113", "Migrazione Loto", "Asteria Lab", "Mia Rosi", #date(2026, 5, 3), #date(2027, 4, 5), 225000, 194670, 0.84, "In corso"},
+					{"IT-114", "IoT Quarzo", "Bluvio", "Ivan Neri", #date(2026, 7, 1), #date(2027, 6, 4), 75000, 40185, 0.47, "In corso"},
+					{"IT-115", "Pagamenti Onde", "Corticea", "Eva Sala", #date(2027, 1, 14), #date(2027, 12, 19), 167500, 0, 0, "Pianificato"},
+					{"IT-116", "Archivio Luna", "Dorsalia", "Ada Verri", #date(2026, 3, 31), #date(2027, 3, 6), 260000, 81536, 0.32, "A rischio"},
+					{"IT-117", "Help desk Arco", "Elitra Nord", "Leo Fanti", #date(2026, 1, 17), #date(2026, 6, 30), 110000, 119900, 1, "Completato"},
+					{"IT-118", "DevOps Delta", "Felcora", "Mia Rosi", #date(2026, 7, 27), #date(2027, 7, 4), 202500, 174960, 0.72, "In corso"},
+					{"IT-119", "Logistica Marea", "Asteria Lab", "Ivan Neri", #date(2026, 2, 26), #date(2027, 2, 4), 295000, 153636, 0.56, "In corso"},
+					{"IT-120", "Mobile Cobalto", "Bluvio", "Eva Sala", #date(2026, 4, 26), #date(2027, 4, 5), 145000, 34684, 0.23, "A rischio"},
+					{"IT-121", "Accessi Opale", "Corticea", "Ada Verri", #date(2026, 1, 21), #date(2026, 7, 8), 237500, 273125, 1, "Completato"},
+					{"IT-122", "Catalogo Riva", "Dorsalia", "Leo Fanti", #date(2026, 8, 22), #date(2027, 8, 3), 87500, 50050, 0.65, "In corso"},
+					{"IT-123", "Ordini Cometa", "Elitra Nord", "Mia Rosi", #date(2026, 3, 24), #date(2027, 3, 6), 180000, 149688, 0.84, "In corso"},
+					{"IT-124", "Privacy Giada", "Felcora", "Ivan Neri", #date(2026, 5, 22), #date(2027, 5, 5), 272500, 140883, 0.47, "A rischio"},
+					{"IT-125", "B2B Corallo", "Asteria Lab", "Eva Sala", #date(2027, 1, 24), #date(2028, 1, 8), 122500, 0, 0, "Pianificato"},
+					{"IT-126", "Automazione Aria", "Bluvio", "Ada Verri", #date(2026, 2, 19), #date(2027, 2, 4), 215000, 64672, 0.32, "In corso"},
+					{"IT-127", "Inventario Zaffiro", "Corticea", "Leo Fanti", #date(2026, 1, 27), #date(2026, 7, 20), 65000, 68250, 1, "Completato"},
+					{"IT-128", "Monitoraggio Eco", "Dorsalia", "Mia Rosi", #date(2026, 6, 17), #date(2027, 6, 4), 157500, 131544, 0.72, "A rischio"},
+					{"IT-129", "Data lake Sole", "Elitra Nord", "Ivan Neri", #date(2026, 8, 15), #date(2027, 8, 3), 250000, 124600, 0.56, "In corso"},
+					{"IT-130", "Collaudo Nebula", "Felcora", "Eva Sala", #date(2026, 3, 17), #date(2027, 3, 6), 100000, 23000, 0.23, "In corso"}
+				}
+			)
